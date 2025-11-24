@@ -1,26 +1,52 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+.home-bg {
+  background-image: url("/FloatingHexagons.svg"),
+    linear-gradient(180deg, #0e2129 0%, #1a3340 100%);
+  background-size: cover;
+  background-position: center;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.orbit-wrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.orbit {
+  position: relative;
+  width: 0;
+  height: 0;
+  animation: spin 10s linear infinite;
+}
+
+.orbiting-hexagon {
+  position: absolute;
+  top: -9rem;
+}
+
+.home-title {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 12.8px;
+}
+
+.body-text {
+  font-family: "Arimo", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.5px;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  to {
+    transform: rotate(0deg);
+  }
 }
